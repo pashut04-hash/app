@@ -288,10 +288,10 @@ function day() {
       t.n += r.q; t.by[o.round] = (t.by[o.round] || 0) + r.q; if (r.kids) t.kid += r.q;
     });
   }); });
-  var per = {}; BAGS.forEach(function (b) { b.items.forEach(function (x) { if (x.per) per['$' + x.name] = x; }); });
+  var per = {}; BAGS.forEach(function (b) { b.items.forEach(function (x) { if (!x.per) return; var k = '$' + x.name.split(' + ')[0]; (per[k] = per[k] || { n: 0, word: x.word }).n += x.q * x.per; }); }); // סך היחידות, גם בארוחות ילדים
   h += '<h2>מה להכין</h2><div class="card list">' + names.sort(function (a, b) { return a.r - b.r; }).map(function (t) {
     var p = per['$' + t.name], rs = rounds();
-    var sub = (rs.length > 1 ? rs.map(function (r) { return r + ' ' + (t.by[r] || 0); }) : []).concat(t.kid ? 'מתוכן ' + t.kid + ' לילדים' : [], p ? balls(p, t.n - t.kid) : []).join(' · ');
+    var sub = (rs.length > 1 ? rs.map(function (r) { return r + ' ' + (t.by[r] || 0); }) : []).concat(t.kid ? 'מתוכן ' + t.kid + ' לילדים' : [], p ? p.n + ' ' + p.word : []).join(' · ');
     return '<div class="dish"><b class="' + hue(t.r) + '">' + t.n + '</b><span>' + esc(t.name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>';
   }).join('') + (os.some(function (o) { return o.pending; }) ? '<div class="mute" style="padding:12px 0">כולל הזמנות שעוד ממתינות לאישור</div>' : '') + '</div>';
   rounds().forEach(function (rd) {
